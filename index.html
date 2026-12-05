@@ -1,3 +1,224 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pulsar</title>
-<style>body{margin:0;font:16px/1.6 system-ui,sans-serif;background:#0b0a1c;color:#f4eeff;display:grid;place-items:center;min-height:100vh;text-align:center;padding:24px}a{color:#62f0dc}h1{letter-spacing:.1em}</style></head>
-<body><main><h1>PULSAR</h1><p>One-touch space arcade for Android.</p><p><a href="privacy.html">Privacy policy</a> · Contact: appiehappygames@gmail.com</p></main></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Pulsar: Chain Reaction Arcade — Android Indie Game</title>
+  <meta name="description" content="Hold anywhere to grow your energy ring. Release right on space rocks to set off massive chain reactions across 24 star systems, 3 dimensions and 5 multi-phase bosses.">
+  <meta name="theme-color" content="#0b0a1c">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Pulsar: Chain Reaction Arcade">
+  <meta property="og:description" content="One-touch chain reaction arcade for Android. 24 star systems, 3 dimensions, 5 multi-phase bosses, zero pay-to-win. Play the 6-system demo right in your browser!">
+  <meta property="og:url" content="https://appiehappy0492.github.io/">
+  <meta property="og:image" content="https://appiehappy0492.github.io/assets/poster.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Pulsar: Chain Reaction Arcade">
+  <meta name="twitter:description" content="One-touch chain reaction arcade for Android. Try the 6-system browser demo or get it free on Google Play.">
+  <meta name="twitter:image" content="https://appiehappy0492.github.io/assets/poster.jpg">
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <style>
+    @font-face{font-family:'Unbounded';font-weight:500;font-style:normal;font-display:swap;src:url('demo/fonts/unbounded-latin-500-normal.woff2') format('woff2');}
+    @font-face{font-family:'Unbounded';font-weight:800;font-style:normal;font-display:swap;src:url('demo/fonts/unbounded-latin-800-normal.woff2') format('woff2');}
+    @font-face{font-family:'DM Mono';font-weight:400;font-style:normal;font-display:swap;src:url('demo/fonts/dm-mono-latin-400-normal.woff2') format('woff2');}
+    @font-face{font-family:'DM Mono';font-weight:500;font-style:normal;font-display:swap;src:url('demo/fonts/dm-mono-latin-500-normal.woff2') format('woff2');}
+
+    :root{
+      --bg:#0b0a1c;
+      --card:#13112e;
+      --border:#282454;
+      --white:#ffffff;
+      --muted:#b7b1db;
+      --gold:#ffcf73;
+      --cyan:#62f0dc;
+    }
+    *{box-sizing:border-box;margin:0;padding:0;-webkit-font-smoothing:antialiased;}
+    html,body{background:var(--bg);color:var(--white);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55;overflow-x:hidden;}
+    a{color:inherit;text-decoration:none;}
+
+    /* Subtle flat vector backdrop (orbit lines + flat stars, zero blurry glow) */
+    .bg-rings{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
+    .bg-rings svg{width:100%;height:100%;display:block;}
+
+    .page{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:28px 20px 56px;}
+
+    /* Hero section: mobile-first stacked, desktop 2-column */
+    .hero{display:grid;grid-template-columns:1fr;gap:36px;align-items:center;padding:12px 0 44px;}
+    @media(min-width:860px){
+      .page{padding:48px 32px 64px;}
+      .hero{grid-template-columns:1.15fr 0.85fr;gap:48px;padding:20px 0 64px;}
+    }
+
+    .pill{
+      display:inline-flex;align-items:center;gap:8px;
+      font-family:'DM Mono',ui-monospace,monospace;font-weight:500;font-size:12px;letter-spacing:0.18em;text-transform:uppercase;
+      color:var(--cyan);background:var(--card);border:1.5px solid var(--border);
+      padding:8px 16px;border-radius:999px;margin-bottom:20px;
+    }
+    .brand-row{display:flex;align-items:center;gap:18px;margin-bottom:14px;}
+    .brand-icon{width:72px;height:72px;border-radius:18px;border:2px solid var(--border);flex-shrink:0;display:block;background:var(--bg);}
+    .brand-titles h1{
+      font-family:'Unbounded',system-ui,sans-serif;font-weight:800;font-size:clamp(38px,7vw,58px);
+      line-height:1.0;letter-spacing:0.06em;color:var(--white);
+    }
+    .brand-sub{
+      font-family:'DM Mono',ui-monospace,monospace;font-weight:500;font-size:clamp(12px,2.2vw,14px);
+      letter-spacing:0.20em;text-transform:uppercase;color:var(--gold);margin-top:6px;
+    }
+    .hook{font-size:clamp(16px,2.2vw,19px);color:var(--muted);max-width:560px;margin:18px 0 28px;}
+    .hook strong{color:var(--white);font-weight:600;}
+
+    .ctas{display:flex;flex-direction:column;gap:12px;max-width:420px;}
+    @media(min-width:520px){.ctas{max-width:440px;}}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:10px;
+      border-radius:999px;font-family:'Unbounded',system-ui,sans-serif;font-weight:800;
+      letter-spacing:0.04em;text-transform:uppercase;cursor:pointer;
+      transition:transform .12s ease,background .15s ease,border-color .15s ease;
+      text-align:center;padding:0 24px;
+    }
+    .btn:active{transform:translateY(1px);}
+    .btn-play{
+      min-height:56px;background:var(--gold);color:var(--bg);border:2px solid var(--white);
+      font-size:15px;box-shadow:0 6px 0 #05040e;
+    }
+    .btn-play:hover{background:#ffe09c;transform:translateY(-1px);}
+    .btn-demo{
+      min-height:50px;background:var(--card);color:var(--white);border:2px solid var(--cyan);
+      font-size:13px;font-weight:500;
+    }
+    .btn-demo:hover{background:#1b1842;}
+    .micro-note{
+      margin-top:14px;font-family:'DM Mono',ui-monospace,monospace;font-size:12px;color:var(--muted);
+      letter-spacing:0.04em;
+    }
+
+    /* Crisp flat phone frame preview */
+    .preview-wrap{display:flex;justify-content:center;}
+    .phone-frame{
+      width:min(100%,312px);aspect-ratio:9/16;border-radius:24px;overflow:hidden;
+      background:#060512;border:2.5px solid var(--border);box-shadow:0 18px 0 #05040e;
+      position:relative;
+    }
+    .phone-frame video{width:100%;height:100%;object-fit:cover;display:block;}
+    .phone-badge{
+      position:absolute;left:12px;bottom:12px;right:12px;
+      background:rgba(11,10,28,0.88);border:1.5px solid var(--border);border-radius:12px;
+      padding:8px 12px;display:flex;align-items:center;justify-content:space-between;
+      font-family:'DM Mono',ui-monospace,monospace;font-size:11px;letter-spacing:0.10em;text-transform:uppercase;color:var(--white);
+    }
+    .phone-badge span{color:var(--gold);}
+
+    /* 4-card flat grid */
+    .section-head{
+      font-family:'DM Mono',ui-monospace,monospace;font-size:12px;letter-spacing:0.20em;
+      text-transform:uppercase;color:var(--cyan);margin-bottom:14px;
+    }
+    .grid{display:grid;grid-template-columns:1fr;gap:14px;}
+    @media(min-width:640px){.grid{grid-template-columns:repeat(2,1fr);gap:18px;}}
+    .card{
+      background:var(--card);border:1.5px solid var(--border);border-radius:18px;
+      padding:22px 22px 24px;display:flex;flex-direction:column;gap:8px;
+    }
+    .card-kicker{
+      font-family:'DM Mono',ui-monospace,monospace;font-size:11px;letter-spacing:0.16em;
+      text-transform:uppercase;color:var(--gold);
+    }
+    .card h2{
+      font-family:'Unbounded',system-ui,sans-serif;font-weight:800;font-size:18px;
+      line-height:1.25;color:var(--white);
+    }
+    .card p{font-size:14.5px;color:var(--muted);}
+
+    footer{
+      margin-top:44px;padding-top:22px;border-top:1.5px solid var(--border);
+      display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;
+      font-family:'DM Mono',ui-monospace,monospace;font-size:12px;color:var(--muted);
+    }
+    footer a{color:var(--cyan);text-decoration:underline;text-underline-offset:3px;}
+  </style>
+</head>
+<body>
+  <div class="bg-rings" aria-hidden="true">
+    <svg viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice">
+      <circle cx="940" cy="240" r="240" fill="none" stroke="#ffffff" stroke-opacity="0.045" stroke-width="1.5"/>
+      <circle cx="940" cy="240" r="390" fill="none" stroke="#62f0dc" stroke-opacity="0.06" stroke-width="1.5" stroke-dasharray="10 14"/>
+      <circle cx="940" cy="240" r="560" fill="none" stroke="#ffcf73" stroke-opacity="0.045" stroke-width="1.5"/>
+      <circle cx="140" cy="180" r="2" fill="#ffffff" fill-opacity="0.28"/>
+      <circle cx="320" cy="95" r="1.5" fill="#62f0dc" fill-opacity="0.35"/>
+      <circle cx="520" cy="210" r="2" fill="#ffffff" fill-opacity="0.22"/>
+      <circle cx="180" cy="640" r="2" fill="#ffcf73" fill-opacity="0.26"/>
+      <circle cx="760" cy="740" r="1.8" fill="#ffffff" fill-opacity="0.22"/>
+      <circle cx="1080" cy="620" r="2.2" fill="#62f0dc" fill-opacity="0.3"/>
+    </svg>
+  </div>
+
+  <main class="page">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="pill">AppieHappyGames · Android Arcade</div>
+        <div class="brand-row">
+          <img class="brand-icon" src="assets/icon.svg" alt="Pulsar icon" width="72" height="72">
+          <div class="brand-titles">
+            <h1>PULSAR</h1>
+            <div class="brand-sub">Chain Reaction Arcade</div>
+          </div>
+        </div>
+        <p class="hook">
+          <strong>Hold anywhere</strong> to grow your energy ring. <strong>Release right on space rocks</strong> to trigger huge chain reactions across 24 star systems, 3 side dimensions and 5 multi-phase bosses.
+        </p>
+        <div class="ctas">
+          <a class="btn btn-play" href="https://play.google.com/store/apps/details?id=com.appiehappygames.pulsar" target="_blank" rel="noopener noreferrer">
+            <svg width="16" height="18" viewBox="0 0 16 18" fill="none" aria-hidden="true"><path d="M1.5 1.5L14.5 9L1.5 16.5V1.5Z" fill="#0b0a1c"/></svg>
+            <span>Get it Free on Google Play</span>
+          </a>
+          <a class="btn btn-demo" href="demo/">
+            <span>◎ Play 6-System Demo in Browser</span>
+          </a>
+        </div>
+        <p class="micro-note">Free on Android 7.0+ · Plays offline · Zero pay-to-win</p>
+      </div>
+
+      <div class="preview-wrap">
+        <div class="phone-frame">
+          <video src="assets/gameplay-loop.mp4" poster="assets/poster.jpg" autoplay loop muted playsinline preload="metadata"></video>
+          <div class="phone-badge">
+            <span>Live 60fps Capture</span>
+            <strong>1 Tap · Pure Timing</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-head">Why players get hooked</div>
+    <section class="grid">
+      <article class="card">
+        <div class="card-kicker">01 · Controls</div>
+        <h2>One Finger, Real Skill</h2>
+        <p>Easy to learn in seconds: hit a rock right on the ring for a PERFECT and your ring fires again instantly. Button-mashing overheats your star.</p>
+      </article>
+      <article class="card">
+        <div class="card-kicker">02 · Campaign</div>
+        <h2>24 Systems + 3 Dimensions</h2>
+        <p>Explore 4 sectors from Violet Nebula to Event Horizon, then unlock Inferno, Frostfall and Void — each with its own rule and unique objects.</p>
+      </article>
+      <article class="card">
+        <div class="card-kicker">03 · Boss Fights</div>
+        <h2>5 Multi-Phase Bosses</h2>
+        <p>Black Hole, Nebula, Quasar, Magnetar and the Endless Twin Pulsar — three phases each with custom music, starquakes, lances and parries.</p>
+      </article>
+      <article class="card">
+        <div class="card-kicker">04 · Fair &amp; Offline</div>
+        <h2>Zero Pay-to-Win · Works Offline</h2>
+        <p>18 run-defining upgrades, Daily Challenges and 120+ unlockable cosmetics you earn by playing. Optional one-time Pulsar Plus removes every ad.</p>
+      </article>
+    </section>
+
+    <footer>
+      <span>© 2026 AppieHappyGames · Pulsar</span>
+      <span>
+        <a href="privacy.html">Privacy policy</a> · Contact: <a href="mailto:appiehappygames@gmail.com">appiehappygames@gmail.com</a>
+      </span>
+    </footer>
+  </main>
+</body>
+</html>
