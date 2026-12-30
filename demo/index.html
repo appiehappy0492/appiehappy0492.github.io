@@ -119,9 +119,17 @@ body {
 			<div id="status-notice"></div>
 		</div>
 
+		<script>
+(function () {
+	const d = Object.getOwnPropertyDescriptor(window, 'devicePixelRatio') || Object.getOwnPropertyDescriptor(Window.prototype, 'devicePixelRatio'); const real = () => (d && d.get ? d.get.call(window) : 1) || 1; let most = 1.6e6;
+	Object.defineProperty(window, 'devicePixelRatio', { configurable: true, get: () => Math.min(real(), Math.max(0.5, Math.round(Math.sqrt(most / Math.max(1, window.innerWidth * window.innerHeight)) * 20) / 20)) });
+	window.PWatch = () => { let last = 0; let l = []; let cuts = 0; let was = 0; const f = (t) => { if (document.hidden || t - last > 400) { l = []; } else { l.push(t - last); } last = t; if (l.length >= 90) { l.sort((a, b) => a - b); const mid = l[45]; l = []; if (was && mid > was * 0.88) { most /= 0.6; cuts = 2; } else if (mid > 21) { was = mid; most *= 0.6; cuts += 1; } } if (cuts < 2) { requestAnimationFrame(f); } }; setTimeout(() => requestAnimationFrame(f), 1500); };
+}());
+</script>
+		<script src="sound.js"></script>
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":22395272,"index.wasm":37700666},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":["--audio-driver","Dummy"],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":3187256,"index.wasm":31174463},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
@@ -220,7 +228,7 @@ const engine = new Engine(GODOT_CONFIG);
 				}
 			},
 		}).then(() => {
-			let n = 0; (function wait() { if (++n > 3) { setStatusMode('hidden'); } else { requestAnimationFrame(wait); } }());
+			let n = 0; (function wait() { if (++n > 3) { setStatusMode('hidden'); } else { requestAnimationFrame(wait); } }()); window.PWatch();
 		}, displayFailureNotice);
 	}
 }());
